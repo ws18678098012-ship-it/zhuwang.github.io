@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>筑网科技</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei",
+        sans-serif;
+      background: radial-gradient(circle at top, #111827, #020617 55%);
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* 登录页样式 */
+    .login-overlay {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      padding: 26px 22px 22px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+      box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(148, 163, 184, 0.4);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      backdrop-filter: blur(16px);
+    }
+
+    .login-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+
+    .login-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .login-sub {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .login-badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.7);
+      color: #a7f3d0;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .login-label {
+      font-size: 12px;
+      color: #d1d5db;
+      margin-bottom: 4px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease;
+    }
+
+    .login-input:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.8);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .login-error {
+      font-size: 12px;
+      color: #f97316;
+      min-height: 16px;
+      margin-top: 2px;
+    }
+
+    .login-submit {
+      margin-top: 6px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #022c22;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow:
+        0 12px 26px rgba(22, 163, 74, 0.55),
+        0 0 0 1px rgba(6, 95, 70, 0.5);
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        filter 0.12s ease;
+    }
+
+    .login-submit:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.02);
+      box-shadow:
+        0 16px 32px rgba(22, 163, 74, 0.7),
+        0 0 0 1px rgba(34, 197, 94, 0.8);
+    }
+
+    .login-submit:active {
+      transform: translateY(0);
+      box-shadow:
+        0 8px 18px rgba(22, 163, 74, 0.7),
+        0 0 0 1px rgba(34, 197, 94, 0.9);
+    }
+
+    .login-hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #6b7280;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1080px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+      border-radius: 24px;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(148, 163, 184, 0.08);
+      padding: 28px 28px 24px;
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: conic-gradient(from 180deg at 50% 50%, #4ade80, #22c55e, #0ea5e9, #6366f1, #4ade80);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.9),
+        0 10px 25px rgba(34, 197, 94, 0.55);
+    }
+
+    .brand-mark-inner {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 10% 0%, #f9fafb, #d1fae5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #16a34a;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-text-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+
+    .brand-desc {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .ticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, rgba(52, 211, 153, 0.18), transparent 60%);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.7),
+        0 0 16px rgba(16, 185, 129, 0.3);
+      font-size: 13px;
+    }
+
+    .ticker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(6, 95, 70, 0.7);
+      color: #a7f3d0;
+      font-size: 11px;
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+    }
+
+    .ticker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    .ticker-value {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 18px;
+      color: #bbf7d0;
+      text-shadow:
+        0 0 15px rgba(16, 185, 129, 0.7),
+        0 0 25px rgba(45, 212, 191, 0.8);
+    }
+
+    .ticker-sub {
+      font-size: 11px;
+      color: #6ee7b7;
+      opacity: 0.85;
+    }
+
+    .withdraw-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.7);
+      background: rgba(251, 191, 36, 0.15);
+      color: #fbbf24;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+
+    .withdraw-btn:hover {
+      background: rgba(251, 191, 36, 0.25);
+      border-color: #fbbf24;
+    }
+
+    /* 提现弹窗样式 */
+    .withdraw-option-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(96, 165, 250, 0.7);
+      background: rgba(37, 99, 235, 0.15);
+      color: #60a5fa;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .withdraw-option-btn:hover {
+      background: rgba(37, 99, 235, 0.25);
+      border-color: #60a5fa;
+    }
+
+    .withdraw-option-btn:last-child {
+      margin-bottom: 0;
+    }
+
+    .withdraw-success-message {
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #22c55e;
+      font-size: 14px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .main {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 20px;
+    }
+
+    .hero-card {
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      background:
+        radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.2), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(52, 211, 153, 0.2), transparent 60%),
+        rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(75, 85, 99, 0.65);
+      box-shadow: 0 16px 35px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 16px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      flex: 1;
+      min-width: 110px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(75, 85, 99, 0.8);
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 2px;
+    }
+
+    .metric-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #e5e7eb;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-trend {
+      font-size: 11px;
+      color: #22c55e;
+    }
+
+    .hero-footnote {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .side-panel {
+      border-radius: 18px;
+      padding: 16px 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-title {
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .side-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(55, 65, 81, 0.8);
+      color: #e5e7eb;
+    }
+
+    .side-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .side-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .side-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      margin-right: 6px;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(55, 65, 81, 0.9), transparent);
+      margin: 18px 0 14px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .action-btn {
+      position: relative;
+      border-radius: 16px;
+      padding: 12px 10px;
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.4), transparent 60%);
+      border: 1px solid rgba(59, 130, 246, 0.7);
+      color: #e5e7eb;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.18s ease-out;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 86px;
+    }
+
+    .action-btn:nth-child(2) {
+      background: radial-gradient(circle at 0 0, rgba(96, 165, 250, 0.4), transparent 60%);
+      border-color: rgba(96, 165, 250, 0.8);
+    }
+
+    .action-btn:nth-child(3) {
+      background: radial-gradient(circle at 0 0, rgba(52, 211, 153, 0.4), transparent 60%);
+      border-color: rgba(52, 211, 153, 0.9);
+    }
+
+    .action-btn:nth-child(4) {
+      background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.2), transparent 60%);
+      border-color: rgba(148, 163, 184, 0.9);
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(129, 140, 248, 0.55);
+      border-color: #e5e7eb;
+    }
+
+    .action-title {
+      font-size: 13px;
+    }
+
+    .action-desc {
+      font-size: 11px;
+      color: #d1d5db;
+    }
+
+    .action-tag {
+      align-self: flex-start;
+      margin-top: auto;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      color: #e5e7eb;
+    }
+
+    .action-hot {
+      color: #f97316;
+      border-color: rgba(249, 115, 22, 0.7);
+      background: rgba(30, 64, 175, 0.85);
+    }
+
+    .footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #e5e7eb;
+    }
+
+    /* 静态 IP 池国家列表页面 */
+    .page-hidden {
+      display: none;
+    }
+
+    .ip-globe-page {
+      width: 100%;
+      padding: 28px 28px 24px;
+    }
+
+    .ip-globe-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ip-globe-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .ip-globe-sub {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .back-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease-out;
+    }
+
+    .back-btn:hover {
+      border-color: #e5e7eb;
+      background: rgba(31, 41, 55, 0.95);
+    }
+
+    .ip-globe-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .ip-globe-main {
+      border-radius: 18px;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.95);
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .country-search-box {
+      margin-bottom: 16px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .country-search-box input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .country-search-box input:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.9);
+    }
+
+    .country-search-box button {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #e5e7eb;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .country-search-box button:hover {
+      filter: brightness(1.05);
+    }
+
+    .country-letter-group {
+      margin-bottom: 20px;
+    }
+
+    .country-letter-header {
+      font-size: 18px;
+      font-weight: 600;
+      color: #60a5fa;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(96, 165, 250, 0.3);
+    }
+
+    .country-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+    }
+
+    .country-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(17, 24, 39, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.7);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    .country-item:hover {
+      border-color: #60a5fa;
+      background: rgba(37, 99, 235, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .country-item.active {
+      border-color: #60a5fa;
+      background: rgba(37, 99, 235, 0.25);
+    }
+
+    .country-flag {
+      font-size: 20px;
+    }
+
+    .ip-globe-sidebar {
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.85);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .ip-country-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 2px;
+      color: #e5e7eb;
+    }
+
+    .ip-country-meta {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .region-list {
+      margin-top: 8px;
+      border-radius: 10px;
+      background: rgba(17, 24, 39, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 10px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .region-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: rgba(31, 41, 55, 0.7);
+      border: 1px solid rgba(55, 65, 81, 0.5);
+      font-size: 12px;
+      color: #d1d5db;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .region-item:hover {
+      background: rgba(37, 99, 235, 0.15);
+      border-color: rgba(96, 165, 250, 0.5);
+    }
+
+    .region-item:active {
+      transform: scale(0.98);
+    }
+
+    .region-item.copied {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .region-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .region-copy-hint {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      color: #22c55e;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      z-index: 100;
+    }
+
+    .region-copy-hint.show {
+      opacity: 1;
+    }
+
+    .region-name {
+      font-weight: 500;
+      color: #e5e7eb;
+      margin-bottom: 4px;
+    }
+
+    .region-info {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .ip-globe-tip {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 8px;
+    }
+
+    /* 一级代理详细信息页面样式 */
+    .proxy-detail-page {
+      margin-top: 8px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .proxy-detail-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #e5e7eb;
+    }
+
+    .employee-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .employee-card {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(17, 24, 39, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.7);
+      transition: all 0.2s ease;
+    }
+
+    .employee-card:hover {
+      border-color: rgba(96, 165, 250, 0.5);
+      background: rgba(31, 41, 55, 0.96);
+    }
+
+    .employee-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 1fr 1fr 100px 140px;
+      gap: 16px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .employee-label {
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    .employee-value {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .employee-phone {
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    .copy-link-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(96, 165, 250, 0.7);
+      background: rgba(37, 99, 235, 0.15);
+      color: #60a5fa;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .copy-link-btn:hover {
+      background: rgba(37, 99, 235, 0.25);
+      border-color: #60a5fa;
+    }
+
+    .copy-link-btn.copied {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #22c55e;
+    }
+
+    .add-proxy-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      background: rgba(34, 197, 94, 0.15);
+      color: #22c55e;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-proxy-btn:hover {
+      background: rgba(34, 197, 94, 0.25);
+      border-color: #22c55e;
+    }
+
+    /* 弹窗样式 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+      max-width: 400px;
+      width: 90%;
+      transform: scale(0.95);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.show .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #e5e7eb;
+    }
+
+    .modal-input-group {
+      margin-bottom: 16px;
+    }
+
+    .modal-label {
+      font-size: 13px;
+      color: #d1d5db;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      box-sizing: border-box;
+    }
+
+    .modal-input:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.8);
+    }
+
+    .modal-error {
+      font-size: 12px;
+      color: #f97316;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .modal-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .modal-btn-cancel {
+      background: rgba(55, 65, 81, 0.8);
+      color: #e5e7eb;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .modal-btn-cancel:hover {
+      background: rgba(55, 65, 81, 0.95);
+    }
+
+    .modal-btn-submit {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #022c22;
+      border: 1px solid rgba(34, 197, 94, 0.8);
+    }
+
+    .modal-btn-submit:hover {
+      filter: brightness(1.05);
+    }
+
+    @media (max-width: 900px) {
+      .employee-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .employee-label {
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        padding: 20px 18px 18px;
+      }
+
+      .main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .side-panel {
+        order: -1;
+      }
+
+      .actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ip-globe-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ip-globe-sidebar {
+        order: -1;
+        position: static;
+      }
+
+      .country-list {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 14px;
+      }
+
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 登录页面：通过账号密码验证后才展示主站内容 -->
+  <div class="login-overlay" id="login-box">
+    <div class="login-header">
+      <div>
+        <div class="login-title">筑网科技 · 控制台登录</div>
+        <div class="login-sub">请输入内部账号密码后访问工作室实时数据面板</div>
+      </div>
+      <span class="login-badge">内部体验入口</span>
+    </div>
+
+    <form class="login-form" id="login-form">
+      <div>
+        <div class="login-label">账号（手机号码）</div>
+        <input
+          type="text"
+          class="login-input"
+          id="login-account"
+          placeholder="请输入账号，例如：18678098012"
+          autocomplete="off"
+        />
+      </div>
+      <div>
+        <div class="login-label">密码</div>
+        <input
+          type="password"
+          class="login-input"
+          id="login-password"
+          placeholder="请输入密码"
+        />
+      </div>
+      <div class="login-error" id="login-error"></div>
+      <button type="submit" class="login-submit">登录</button>
+      <div class="login-hint">
+        <span>演示账号：18678098012</span>
+        <span>演示密码：12345678</span>
+      </div>
+    </form>
+  </div>
+
+  <!-- 通过登录后展示的主站内容 -->
+  <div class="app" id="main-app" style="display: none;">
+    <!-- 仪表盘首页 -->
+    <div id="dashboard-page">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">
+            <div class="brand-mark-inner">筑</div>
+          </div>
+          <div class="brand-text-main">
+            <div class="brand-name">筑网科技</div>
+            <div class="brand-desc">跨境出海 · 高并发网络 · 智能代理调度</div>
+          </div>
+        </div>
+
+        <div class="ticker">
+          <div class="ticker-label">
+            <span class="ticker-dot"></span>
+            <span>工作室12月份流水</span>
+          </div>
+          <div>
+            <div class="ticker-value" id="流水数字">7,596</div>
+            <div class="ticker-sub">单位：元</div>
+          </div>
+          <button class="withdraw-btn" id="withdraw-btn">提现</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="main">
+          <section class="hero-card">
+            <div class="hero-title">跨境出海 · 网络基础设施一站式服务</div>
+            <div class="hero-subtitle">
+              为出海独立站、SaaS 与外贸团队提供高质量静态 IP、代理调度与谷歌外贸工具，稳定安全，低延迟高并发。
+            </div>
+
+            <div class="hero-tags">
+              <span class="hero-tag">静态住宅 IP 池</span>
+              <span class="hero-tag">多地区节点</span>
+              <span class="hero-tag">自动化代理线路</span>
+              <span class="hero-tag">Google / YouTube / Meta 友好</span>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric">
+                <div class="metric-label">当前在线节点</div>
+                <div class="metric-value" id="在线节点">1,268</div>
+                <div class="metric-trend">+38 节点 · 最近 1 小时</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">今日成功请求</div>
+                <div class="metric-value" id="成功请求">182,640</div>
+                <div class="metric-trend">成功率 99.97%</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">平均延迟</div>
+                <div class="metric-value" id="平均延迟">186 ms</div>
+                <div class="metric-trend">多地区智能路由</div>
+              </div>
+            </div>
+
+            <div class="hero-footnote">
+              功能入口在下方四个模块中展示，目前为演示版本，可根据后续需求接入后端接口与控制台登录。
+            </div>
+          </section>
+
+          <aside class="side-panel">
+            <div class="side-title">
+              <span>今日核心指标快照</span>
+              <span class="side-pill">演示数据 · 可对接 API</span>
+            </div>
+
+            <div class="side-list">
+              <div class="side-list-item">
+                <div>
+                  <span class="side-dot"></span>静态 IP 池覆盖地区
+                </div>
+                <span>34 个国家 / 地区</span>
+              </div>
+              <div class="side-list-item">
+                <div>
+                  <span class="side-dot"></span>代理并发上限
+                </div>
+                <span>50,000+ QPS</span>
+              </div>
+              <div class="side-list-item">
+                <div>
+                  <span class="side-dot"></span>外贸团队服务商
+                </div>
+                <span>200+ 团队</span>
+              </div>
+              <div class="side-list-item">
+                <div>
+                  <span class="side-dot"></span>谷歌外贸工具更新
+                </div>
+                <span>每周功能迭代</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="divider"></div>
+
+        <section class="actions">
+          <button class="action-btn" data-panel="ip-distribution">
+            <div class="action-title">静态 IP 池地区分布</div>
+            <div class="action-desc">按拼音首字母浏览国家列表，点击国家查看该国家的所有地区。</div>
+            <span class="action-tag">国家地区列表</span>
+          </button>
+
+          <button class="action-btn" data-panel="proxy-detail">
+            <div class="action-title">一级代理详细信息</div>
+            <div class="action-desc">一键导出全量代理列表，账号级限流、白名单、并发控制与告警策略。</div>
+            <span class="action-tag">支持 API 获取</span>
+          </button>
+
+          <button class="action-btn" data-panel="free-ip">
+            <div class="action-title">免费实验 IP 领取</div>
+            <div class="action-desc">领取 24 小时测试 IP 与示例配置文件，快速完成接入自测和兼容性验证。</div>
+            <span class="action-tag action-hot">新用户专享</span>
+          </button>
+
+          <button class="action-btn" data-panel="google-tools">
+            <div class="action-title">谷歌外贸赋能工具（实时更新）</div>
+            <div class="action-desc">集合谷歌商家、广告、SEO 与数据抓取等工具，持续更新，专为外贸业务优化。</div>
+            <span class="action-tag">最近更新：本周</span>
+          </button>
+        </section>
+
+        <div id="panel-container" style="margin-top: 18px;">
+          <!-- 点击按钮时，这里展示对应模块的介绍内容（前端占位） -->
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> 筑网科技 · Zhuwang Tech Studio</span>
+        <div class="footer-links">
+          <a href="javascript:void(0)">关于我们</a>
+          <a href="javascript:void(0)">使用说明</a>
+          <a href="javascript:void(0)">商务合作</a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 提现弹窗 -->
+    <div class="modal-overlay" id="withdraw-modal">
+      <div class="modal-content">
+        <div class="modal-title">选择提现类型</div>
+        <div id="withdraw-options">
+          <button class="withdraw-option-btn" data-type="admin">管理员账户提现</button>
+          <button class="withdraw-option-btn" data-type="agent">一级代理奖金提现</button>
+        </div>
+        <div id="withdraw-key-input" style="display: none;">
+          <div class="modal-input-group">
+            <label class="modal-label">请输入密钥</label>
+            <input
+              type="password"
+              class="modal-input"
+              id="withdraw-key-input-field"
+              placeholder="请输入密钥"
+              autocomplete="off"
+            />
+            <div class="modal-error" id="withdraw-key-error"></div>
+          </div>
+          <div class="modal-actions">
+            <button class="modal-btn modal-btn-cancel" id="withdraw-cancel-btn">取消</button>
+            <button class="modal-btn modal-btn-submit" id="withdraw-submit-btn">确认</button>
+          </div>
+        </div>
+        <div id="withdraw-success" style="display: none;">
+          <div class="withdraw-success-message">
+            请在次月15日8：00后申请提现！
+          </div>
+          <div class="modal-actions" style="margin-top: 16px;">
+            <button class="modal-btn modal-btn-submit" id="withdraw-close-btn">关闭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 静态 IP 池国家列表页面 -->
+    <div id="ip-globe-page" class="ip-globe-page page-hidden">
+      <div class="ip-globe-header">
+        <div>
+          <div class="ip-globe-title">静态 IP 池地区分布</div>
+          <div class="ip-globe-sub">点击国家查看该国家的所有地区，右上角可搜索国家快速跳转</div>
+        </div>
+        <button class="back-btn" id="back-to-dashboard">
+          ← 返回控制台首页
+        </button>
+      </div>
+
+      <div class="ip-globe-layout">
+        <div class="ip-globe-main">
+          <div class="country-search-box">
+            <input
+              type="text"
+              id="country-search"
+              placeholder="搜索国家（如：美国、United States、US）"
+            />
+            <button id="country-search-btn">搜索</button>
+          </div>
+          <div id="country-list-container">
+            <!-- 国家列表将在这里动态生成 -->
+          </div>
+        </div>
+
+        <aside class="ip-globe-sidebar">
+          <div class="ip-country-title" id="ip-country-title">请选择一个国家</div>
+          <div class="ip-country-meta" id="ip-country-meta">
+            在左侧点击国家名称，查看该国家的所有地区列表。
+          </div>
+          <div class="region-list" id="region-list">
+            <!-- 当前国家的地区列表将在这里显示 -->
+          </div>
+          <div class="ip-globe-tip">
+            后续可对接真实 IP 池服务，根据业务自动生成可用 IP、带宽、运营商和可用率等信息，并提供一键复制/导出。
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 固定工作室流水为 7596（格式化显示为 7,596）
+    (function () {
+      const display = document.getElementById("流水数字");
+      if (display) {
+        display.textContent = (7596).toLocaleString("zh-CN");
+      }
+    })();
+
+    // 检测代理链接参数，如果有则显示登录页面
+    (function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const agentParam = urlParams.get("agent");
+      
+      if (agentParam) {
+        // 如果有agent参数，显示登录页面
+        const loginBox = document.getElementById("login-box");
+        const mainApp = document.getElementById("main-app");
+        if (loginBox && mainApp) {
+          loginBox.style.display = "block";
+          mainApp.style.display = "none";
+          // 清除URL参数，避免刷新后重复显示
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      }
+    })();
+
+    // 登录校验：账号 18678098012，密码 12345678
+    (function () {
+      const form = document.getElementById("login-form");
+      const accountInput = document.getElementById("login-account");
+      const passwordInput = document.getElementById("login-password");
+      const error = document.getElementById("login-error");
+      const loginBox = document.getElementById("login-box");
+      const mainApp = document.getElementById("main-app");
+
+      if (!form || !accountInput || !passwordInput || !loginBox || !mainApp) return;
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const account = accountInput.value.trim();
+        const password = passwordInput.value;
+
+        if (account === "18678098012" && password === "12345678") {
+          error.textContent = "";
+          // 隐藏登录框，展示主页面
+          loginBox.style.display = "none";
+          mainApp.style.display = "block";
+        } else {
+          error.textContent = "账号或密码不正确，请检查后重试。";
+        }
+      });
+    })();
+
+    // 设置底部年份
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 提现功能
+    (function () {
+      const withdrawBtn = document.getElementById("withdraw-btn");
+      const withdrawModal = document.getElementById("withdraw-modal");
+      const withdrawOptions = document.getElementById("withdraw-options");
+      const withdrawKeyInput = document.getElementById("withdraw-key-input");
+      const withdrawSuccess = document.getElementById("withdraw-success");
+      const withdrawKeyInputField = document.getElementById("withdraw-key-input-field");
+      const withdrawKeyError = document.getElementById("withdraw-key-error");
+      const withdrawCancelBtn = document.getElementById("withdraw-cancel-btn");
+      const withdrawSubmitBtn = document.getElementById("withdraw-submit-btn");
+      const withdrawCloseBtn = document.getElementById("withdraw-close-btn");
+
+      if (!withdrawBtn || !withdrawModal) return;
+
+      let currentWithdrawType = "";
+
+      // 打开提现弹窗
+      withdrawBtn.addEventListener("click", () => {
+        withdrawModal.classList.add("show");
+        resetWithdrawModal();
+      });
+
+      // 重置弹窗状态
+      function resetWithdrawModal() {
+        withdrawOptions.style.display = "block";
+        withdrawKeyInput.style.display = "none";
+        withdrawSuccess.style.display = "none";
+        withdrawKeyInputField.value = "";
+        withdrawKeyError.textContent = "";
+        currentWithdrawType = "";
+      }
+
+      // 关闭弹窗
+      function closeWithdrawModal() {
+        withdrawModal.classList.remove("show");
+        setTimeout(() => {
+          resetWithdrawModal();
+        }, 200);
+      }
+
+      // 选择提现类型
+      if (withdrawOptions) {
+        withdrawOptions.querySelectorAll(".withdraw-option-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentWithdrawType = btn.getAttribute("data-type");
+            withdrawOptions.style.display = "none";
+            withdrawKeyInput.style.display = "block";
+            setTimeout(() => withdrawKeyInputField.focus(), 100);
+          });
+        });
+      }
+
+      // 取消按钮
+      if (withdrawCancelBtn) {
+        withdrawCancelBtn.addEventListener("click", () => {
+          resetWithdrawModal();
+        });
+      }
+
+      // 提交密钥
+      if (withdrawSubmitBtn) {
+        withdrawSubmitBtn.addEventListener("click", () => {
+          const key = withdrawKeyInputField.value.trim();
+          if (key === "18678098012") {
+            withdrawKeyError.textContent = "";
+            withdrawKeyInput.style.display = "none";
+            withdrawSuccess.style.display = "block";
+          } else {
+            withdrawKeyError.textContent = "密钥不正确，请重新输入。";
+          }
+        });
+      }
+
+      // 关闭成功提示
+      if (withdrawCloseBtn) {
+        withdrawCloseBtn.addEventListener("click", () => {
+          closeWithdrawModal();
+        });
+      }
+
+      // 回车提交
+      if (withdrawKeyInputField) {
+        withdrawKeyInputField.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            withdrawSubmitBtn.click();
+          }
+        });
+      }
+
+      // 点击遮罩层关闭
+      withdrawModal.addEventListener("click", (e) => {
+        if (e.target === withdrawModal) {
+          closeWithdrawModal();
+        }
+      });
+    })();
+
+    // 仪表盘与 3D 地球页面切换 & 其他按钮说明
+    (function () {
+      const dashboardPage = document.getElementById("dashboard-page");
+      const ipGlobePage = document.getElementById("ip-globe-page");
+      const backBtn = document.getElementById("back-to-dashboard");
+      const panelContainer = document.getElementById("panel-container");
+
+      const templates = {
+        // 其余三个按钮仍然在首页下方展示介绍内容
+        "proxy-detail": `
+          <div class="proxy-detail-page" id="proxy-detail-page">
+            <div class="proxy-detail-title">一级代理详细信息</div>
+            <div class="employee-list" id="employee-list">
+              <!-- 员工列表将在这里动态生成 -->
+            </div>
+            <button class="add-proxy-btn" id="add-proxy-btn">
+              <span>+</span>
+              <span>添加一级代理</span>
+            </button>
+          </div>
+          <!-- 添加代理弹窗 -->
+          <div class="modal-overlay" id="add-proxy-modal">
+            <div class="modal-content">
+              <div class="modal-title">添加一级代理</div>
+              <div class="modal-input-group">
+                <label class="modal-label">管理员密钥</label>
+                <input
+                  type="password"
+                  class="modal-input"
+                  id="admin-key-input"
+                  placeholder="请输入管理员密钥"
+                  autocomplete="off"
+                />
+                <div class="modal-error" id="admin-key-error"></div>
+              </div>
+              <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="modal-cancel-btn">取消</button>
+                <button class="modal-btn modal-btn-submit" id="modal-submit-btn">确认</button>
+              </div>
+            </div>
+          </div>
+        `,
+        "free-ip": `
+          <div style="margin-top: 4px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(16,185,129,0.9); background: rgba(6,78,59,0.95); font-size: 13px;">
+            <div style="font-weight: 500; margin-bottom: 6px;">免费实验 IP 领取（示意流程）</div>
+            <ol style="padding-left:18px; margin-bottom:10px; color:#d1fae5;">
+              <li>填写邮箱与用途说明，提交领取申请。</li>
+              <li>系统自动分配 1～3 个试用 IP / 端口对，并发送到邮箱。</li>
+              <li>根据文档完成软件 / 代码接入，验证延迟与兼容性。</li>
+              <li>如需长期使用，可一键升级为正式套餐。</li>
+            </ol>
+            <div style="font-size:12px; color:#a7f3d0;">
+              实际上线时，可在此接入表单组件与风控逻辑，限制每个团队/邮箱每日领取次数。
+            </div>
+          </div>
+        `,
+        "google-tools": `
+          <div style="margin-top: 4px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(129,140,248,0.9); background: rgba(30,64,175,0.96); font-size: 13px;">
+            <div style="font-weight: 500; margin-bottom: 6px;">谷歌外贸赋能工具（实时更新示意）</div>
+            <div style="color:#e0f2fe; margin-bottom: 8px;">
+              这里可以接入你现有的工具面板或 SaaS，聚合展示给团队使用，比如：
+            </div>
+            <ul style="padding-left:18px; margin-bottom:8px; color:#dbeafe; font-size:12px;">
+              <li>Google Shopping 商品信息检查与批量上传助手</li>
+              <li>GMC 违规体检 & Feed 优化建议</li>
+              <li>关键词拓展与多语言文案生成</li>
+              <li>谷歌广告数据拉取与看板展示</li>
+            </ul>
+            <div style="font-size:12px; color:#bfdbfe;">
+              可与内部账号体系打通，实现登录后自动同步权限、配额与团队成员分组。
+            </div>
+          </div>
+        `,
+      };
+
+      function showPanel(key) {
+        if (!panelContainer) return;
+        panelContainer.innerHTML = templates[key] || "";
+        
+        // 如果是一级代理详细信息，初始化员工列表
+        if (key === "proxy-detail") {
+          initProxyDetailPage();
+        }
+      }
+
+      // 初始化一级代理详细信息页面
+      function initProxyDetailPage() {
+        const employeeListEl = document.getElementById("employee-list");
+        if (!employeeListEl) return;
+
+        // 生成深圳电话号码（11位，中间4位用*）
+        // 格式：0755 + 前3位 + **** + 后4位 = 15位显示（包含区号）
+        // 实际号码：0755 + 7位数字 = 11位
+        function generateShenzhenPhone() {
+          const prefix = "0755"; // 深圳区号
+          const first3 = Math.floor(Math.random() * 900) + 100; // 100-999
+          const last4 = Math.floor(Math.random() * 9000) + 1000; // 1000-9999
+          // 显示格式：0755 + 前3位 + **** + 后4位
+          return `${prefix}${first3}****${last4}`;
+        }
+
+        // 生成随机谷歌邮箱
+        function generateGmail() {
+          const names = ["zhang", "wang", "li", "liu", "chen", "yang", "zhao", "huang", "zhou", "wu", "xu", "sun", "ma", "zhu", "hu", "guo", "he", "gao", "lin", "luo"];
+          const domains = ["gmail.com"];
+          const name = names[Math.floor(Math.random() * names.length)];
+          const numbers = Math.floor(Math.random() * 9999);
+          const year = Math.floor(Math.random() * 20) + 2000;
+          return `${name}${numbers}${year}@${domains[0]}`;
+        }
+
+        // 生成代理链接（base64编码，看起来像密钥）
+        function generateAgentLink(employeeId) {
+          const timestamp = Date.now();
+          const data = `agent_${employeeId}_${timestamp}`;
+          const encoded = btoa(data).replace(/=/g, '').substring(0, 32);
+          const currentUrl = window.location.origin + window.location.pathname;
+          return `${currentUrl}?agent=${encoded}`;
+        }
+
+        // 复制到剪切板
+        async function copyToClipboard(text) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (err) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+              document.execCommand("copy");
+              document.body.removeChild(textArea);
+              return true;
+            } catch (err) {
+              document.body.removeChild(textArea);
+              return false;
+            }
+          }
+        }
+
+        // 生成三个员工数据
+        const employees = [
+          { id: "001", phone: generateShenzhenPhone(), email: generateGmail(), orders: 2 },
+          { id: "002", phone: generateShenzhenPhone(), email: generateGmail(), orders: 1 },
+          { id: "003", phone: generateShenzhenPhone(), email: generateGmail(), orders: 1 },
+        ];
+
+        // 渲染员工列表
+        employeeListEl.innerHTML = employees
+          .map((emp) => {
+            const agentLink = generateAgentLink(emp.id);
+            return `
+              <div class="employee-card">
+                <div class="employee-row">
+                  <div>
+                    <div class="employee-label">员工编号</div>
+                    <div class="employee-value">筑网${emp.id}</div>
+                  </div>
+                  <div>
+                    <div class="employee-label">员工电话</div>
+                    <div class="employee-value employee-phone">${emp.phone}</div>
+                  </div>
+                  <div>
+                    <div class="employee-label">邮箱</div>
+                    <div class="employee-value">${emp.email}</div>
+                  </div>
+                  <div>
+                    <div class="employee-label">代理链接</div>
+                    <div class="employee-value" style="font-family: monospace; font-size: 11px; word-break: break-all; color: #9ca3af;">${agentLink.split('?')[1]}</div>
+                  </div>
+                  <div>
+                    <div class="employee-label">订单数量</div>
+                    <div class="employee-value">${emp.orders} 个订单</div>
+                  </div>
+                  <div>
+                    <button class="copy-link-btn" data-link="${agentLink}">复制代理链接</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        // 绑定复制按钮事件
+        employeeListEl.querySelectorAll(".copy-link-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const link = btn.getAttribute("data-link");
+            const success = await copyToClipboard(link);
+            if (success) {
+              btn.textContent = "已复制";
+              btn.classList.add("copied");
+              setTimeout(() => {
+                btn.textContent = "复制代理链接";
+                btn.classList.remove("copied");
+              }, 2000);
+            } else {
+              alert(`代理链接: ${link}\n\n请手动复制`);
+            }
+          });
+        });
+
+        // 绑定添加一级代理按钮事件
+        const addProxyBtn = document.getElementById("add-proxy-btn");
+        const addProxyModal = document.getElementById("add-proxy-modal");
+        const adminKeyInput = document.getElementById("admin-key-input");
+        const adminKeyError = document.getElementById("admin-key-error");
+        const modalCancelBtn = document.getElementById("modal-cancel-btn");
+        const modalSubmitBtn = document.getElementById("modal-submit-btn");
+
+        if (addProxyBtn && addProxyModal) {
+          // 打开弹窗
+          addProxyBtn.addEventListener("click", () => {
+            addProxyModal.classList.add("show");
+            adminKeyInput.value = "";
+            adminKeyError.textContent = "";
+            setTimeout(() => adminKeyInput.focus(), 100);
+          });
+
+          // 关闭弹窗函数
+          function closeModal() {
+            addProxyModal.classList.remove("show");
+            adminKeyInput.value = "";
+            adminKeyError.textContent = "";
+          }
+
+          // 取消按钮
+          if (modalCancelBtn) {
+            modalCancelBtn.addEventListener("click", closeModal);
+          }
+
+          // 点击遮罩层关闭
+          addProxyModal.addEventListener("click", (e) => {
+            if (e.target === addProxyModal) {
+              closeModal();
+            }
+          });
+
+          // 提交按钮
+          if (modalSubmitBtn) {
+            modalSubmitBtn.addEventListener("click", () => {
+              const key = adminKeyInput.value.trim();
+              if (key === "18678098012") {
+                adminKeyError.textContent = "";
+                closeModal();
+                // 这里可以添加添加代理的逻辑
+                // 例如：显示成功提示、刷新列表等
+              } else {
+                adminKeyError.textContent = "管理员密钥不正确，请重新输入。";
+              }
+            });
+          }
+
+          // 回车提交
+          if (adminKeyInput) {
+            adminKeyInput.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                modalSubmitBtn.click();
+              }
+            });
+          }
+        }
+      }
+
+      document.querySelectorAll(".action-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-panel");
+          if (key === "ip-distribution" && dashboardPage && ipGlobePage) {
+            // 进入 3D 地球页面
+            dashboardPage.classList.add("page-hidden");
+            ipGlobePage.classList.remove("page-hidden");
+            return;
+          }
+          showPanel(key);
+        });
+      });
+
+      if (backBtn && dashboardPage && ipGlobePage) {
+        backBtn.addEventListener("click", () => {
+          ipGlobePage.classList.add("page-hidden");
+          dashboardPage.classList.remove("page-hidden");
+          // 清空右侧面板内容
+          const panelContainer = document.getElementById("panel-container");
+          if (panelContainer) panelContainer.innerHTML = "";
+        });
+      }
+    })();
+
+    // 国家列表 & 地区选择
+    (function () {
+      const countryListContainer = document.getElementById("country-list-container");
+      const regionListEl = document.getElementById("region-list");
+      const titleEl = document.getElementById("ip-country-title");
+      const metaEl = document.getElementById("ip-country-meta");
+      const searchInput = document.getElementById("country-search");
+      const searchBtn = document.getElementById("country-search-btn");
+
+      if (!countryListContainer || !regionListEl || !titleEl || !metaEl || !searchInput || !searchBtn) return;
+
+      // 国家数据（包含地区信息）
+      const countryData = [
+        {
+          code: "US",
+          cnName: "美国",
+          enName: "United States",
+          flag: "🇺🇸",
+          pinyin: "meiguo",
+          regions: [
+            { name: "纽约", enName: "New York", isp: "Verizon, AT&T" },
+            { name: "洛杉矶", enName: "Los Angeles", isp: "Lumen, Spectrum" },
+            { name: "芝加哥", enName: "Chicago", isp: "AT&T, Comcast" },
+            { name: "旧金山", enName: "San Francisco", isp: "AT&T, Comcast" },
+            { name: "迈阿密", enName: "Miami", isp: "AT&T, Comcast" },
+            { name: "西雅图", enName: "Seattle", isp: "Comcast, CenturyLink" },
+          ],
+        },
+        {
+          code: "GB",
+          cnName: "英国",
+          enName: "United Kingdom",
+          flag: "🇬🇧",
+          pinyin: "yingguo",
+          regions: [
+            { name: "伦敦", enName: "London", isp: "BT, Virgin Media" },
+            { name: "曼彻斯特", enName: "Manchester", isp: "BT, Vodafone UK" },
+            { name: "伯明翰", enName: "Birmingham", isp: "BT, Sky" },
+            { name: "爱丁堡", enName: "Edinburgh", isp: "BT, Virgin Media" },
+          ],
+        },
+        {
+          code: "DE",
+          cnName: "德国",
+          enName: "Germany",
+          flag: "🇩🇪",
+          pinyin: "deguo",
+          regions: [
+            { name: "柏林", enName: "Berlin", isp: "Deutsche Telekom, Vodafone" },
+            { name: "慕尼黑", enName: "Munich", isp: "Deutsche Telekom, O2" },
+            { name: "汉堡", enName: "Hamburg", isp: "Deutsche Telekom, Vodafone" },
+            { name: "法兰克福", enName: "Frankfurt", isp: "Deutsche Telekom, O2" },
+          ],
+        },
+        {
+          code: "FR",
+          cnName: "法国",
+          enName: "France",
+          flag: "🇫🇷",
+          pinyin: "faguo",
+          regions: [
+            { name: "巴黎", enName: "Paris", isp: "Orange, SFR" },
+            { name: "里昂", enName: "Lyon", isp: "Orange, Bouygues" },
+            { name: "马赛", enName: "Marseille", isp: "Orange, SFR" },
+          ],
+        },
+        {
+          code: "JP",
+          cnName: "日本",
+          enName: "Japan",
+          flag: "🇯🇵",
+          pinyin: "riben",
+          regions: [
+            { name: "东京", enName: "Tokyo", isp: "NTT, KDDI" },
+            { name: "大阪", enName: "Osaka", isp: "NTT, SoftBank" },
+            { name: "横滨", enName: "Yokohama", isp: "NTT, KDDI" },
+            { name: "名古屋", enName: "Nagoya", isp: "NTT, SoftBank" },
+            { name: "福冈", enName: "Fukuoka", isp: "NTT, SoftBank" },
+            { name: "札幌", enName: "Sapporo", isp: "NTT, KDDI" },
+            { name: "京都", enName: "Kyoto", isp: "NTT, SoftBank" },
+            { name: "神户", enName: "Kobe", isp: "NTT, KDDI" },
+          ],
+        },
+        {
+          code: "KR",
+          cnName: "韩国",
+          enName: "South Korea",
+          flag: "🇰🇷",
+          pinyin: "hanguo",
+          regions: [
+            { name: "首尔", enName: "Seoul", isp: "KT, SK Telecom" },
+            { name: "釜山", enName: "Busan", isp: "KT, LG U+" },
+            { name: "大邱", enName: "Daegu", isp: "KT, SK Telecom" },
+          ],
+        },
+        {
+          code: "SG",
+          cnName: "新加坡",
+          enName: "Singapore",
+          flag: "🇸🇬",
+          pinyin: "xinjiapo",
+          regions: [
+            { name: "新加坡", enName: "Singapore", isp: "Singtel, StarHub" },
+          ],
+        },
+        {
+          code: "AU",
+          cnName: "澳大利亚",
+          enName: "Australia",
+          flag: "🇦🇺",
+          pinyin: "aodaliya",
+          regions: [
+            { name: "悉尼", enName: "Sydney", isp: "Telstra, Optus" },
+            { name: "墨尔本", enName: "Melbourne", isp: "Telstra, Optus" },
+            { name: "布里斯班", enName: "Brisbane", isp: "Telstra, Optus" },
+          ],
+        },
+        {
+          code: "CA",
+          cnName: "加拿大",
+          enName: "Canada",
+          flag: "🇨🇦",
+          pinyin: "jianada",
+          regions: [
+            { name: "多伦多", enName: "Toronto", isp: "Rogers, Bell" },
+            { name: "温哥华", enName: "Vancouver", isp: "Telus, Shaw" },
+            { name: "蒙特利尔", enName: "Montreal", isp: "Bell, Videotron" },
+          ],
+        },
+        {
+          code: "BR",
+          cnName: "巴西",
+          enName: "Brazil",
+          flag: "🇧🇷",
+          pinyin: "baxi",
+          regions: [
+            { name: "圣保罗", enName: "São Paulo", isp: "Vivo, TIM" },
+            { name: "里约热内卢", enName: "Rio de Janeiro", isp: "Oi, Vivo" },
+            { name: "巴西利亚", enName: "Brasília", isp: "Vivo, Claro" },
+          ],
+        },
+        {
+          code: "IN",
+          cnName: "印度",
+          enName: "India",
+          flag: "🇮🇳",
+          pinyin: "yindu",
+          regions: [
+            { name: "新德里", enName: "New Delhi", isp: "Airtel, Jio" },
+            { name: "孟买", enName: "Mumbai", isp: "Airtel, Jio" },
+            { name: "班加罗尔", enName: "Bangalore", isp: "Airtel, Jio" },
+          ],
+        },
+        {
+          code: "IT",
+          cnName: "意大利",
+          enName: "Italy",
+          flag: "🇮🇹",
+          pinyin: "yidali",
+          regions: [
+            { name: "罗马", enName: "Rome", isp: "TIM, Vodafone" },
+            { name: "米兰", enName: "Milan", isp: "TIM, Wind" },
+            { name: "都灵", enName: "Turin", isp: "TIM, Vodafone" },
+            { name: "那不勒斯", enName: "Naples", isp: "TIM, Wind" },
+          ],
+        },
+        // 东南亚热门国家
+        {
+          code: "TH",
+          cnName: "泰国",
+          enName: "Thailand",
+          flag: "🇹🇭",
+          pinyin: "taiguo",
+          regions: [
+            { name: "曼谷", enName: "Bangkok", isp: "True, AIS" },
+            { name: "清迈", enName: "Chiang Mai", isp: "True, AIS" },
+            { name: "普吉", enName: "Phuket", isp: "True, AIS" },
+            { name: "芭提雅", enName: "Pattaya", isp: "True, AIS" },
+          ],
+        },
+        {
+          code: "MY",
+          cnName: "马来西亚",
+          enName: "Malaysia",
+          flag: "🇲🇾",
+          pinyin: "malaixiya",
+          regions: [
+            { name: "吉隆坡", enName: "Kuala Lumpur", isp: "Maxis, Celcom" },
+            { name: "槟城", enName: "Penang", isp: "Maxis, Digi" },
+            { name: "新山", enName: "Johor Bahru", isp: "Maxis, Celcom" },
+            { name: "马六甲", enName: "Malacca", isp: "Maxis, Digi" },
+          ],
+        },
+        {
+          code: "ID",
+          cnName: "印度尼西亚",
+          enName: "Indonesia",
+          flag: "🇮🇩",
+          pinyin: "yindunixiya",
+          regions: [
+            { name: "雅加达", enName: "Jakarta", isp: "Telkomsel, Indosat" },
+            { name: "泗水", enName: "Surabaya", isp: "Telkomsel, XL Axiata" },
+            { name: "万隆", enName: "Bandung", isp: "Telkomsel, Indosat" },
+            { name: "巴厘岛", enName: "Bali", isp: "Telkomsel, Indosat" },
+          ],
+        },
+        {
+          code: "PH",
+          cnName: "菲律宾",
+          enName: "Philippines",
+          flag: "🇵🇭",
+          pinyin: "feilvbin",
+          regions: [
+            { name: "马尼拉", enName: "Manila", isp: "PLDT, Globe" },
+            { name: "宿务", enName: "Cebu", isp: "PLDT, Globe" },
+            { name: "达沃", enName: "Davao", isp: "PLDT, Globe" },
+            { name: "奎松", enName: "Quezon City", isp: "PLDT, Globe" },
+          ],
+        },
+        {
+          code: "VN",
+          cnName: "越南",
+          enName: "Vietnam",
+          flag: "🇻🇳",
+          pinyin: "yuenan",
+          regions: [
+            { name: "胡志明市", enName: "Ho Chi Minh City", isp: "Viettel, VNPT" },
+            { name: "河内", enName: "Hanoi", isp: "Viettel, VNPT" },
+            { name: "岘港", enName: "Da Nang", isp: "Viettel, VNPT" },
+            { name: "海防", enName: "Hai Phong", isp: "Viettel, VNPT" },
+          ],
+        },
+        {
+          code: "MM",
+          cnName: "缅甸",
+          enName: "Myanmar",
+          flag: "🇲🇲",
+          pinyin: "miandian",
+          regions: [
+            { name: "仰光", enName: "Yangon", isp: "MPT, Telenor" },
+            { name: "曼德勒", enName: "Mandalay", isp: "MPT, Telenor" },
+            { name: "内比都", enName: "Naypyidaw", isp: "MPT, Telenor" },
+          ],
+        },
+        {
+          code: "KH",
+          cnName: "柬埔寨",
+          enName: "Cambodia",
+          flag: "🇰🇭",
+          pinyin: "jianpuzhai",
+          regions: [
+            { name: "金边", enName: "Phnom Penh", isp: "Cellcard, Smart" },
+            { name: "暹粒", enName: "Siem Reap", isp: "Cellcard, Smart" },
+            { name: "西哈努克", enName: "Sihanoukville", isp: "Cellcard, Smart" },
+          ],
+        },
+        {
+          code: "LA",
+          cnName: "老挝",
+          enName: "Laos",
+          flag: "🇱🇦",
+          pinyin: "laowo",
+          regions: [
+            { name: "万象", enName: "Vientiane", isp: "LTC, Unitel" },
+            { name: "琅勃拉邦", enName: "Luang Prabang", isp: "LTC, Unitel" },
+          ],
+        },
+        // 欧洲热门国家
+        {
+          code: "ES",
+          cnName: "西班牙",
+          enName: "Spain",
+          flag: "🇪🇸",
+          pinyin: "xibanya",
+          regions: [
+            { name: "马德里", enName: "Madrid", isp: "Movistar, Vodafone" },
+            { name: "巴塞罗那", enName: "Barcelona", isp: "Movistar, Orange" },
+            { name: "瓦伦西亚", enName: "Valencia", isp: "Movistar, Vodafone" },
+            { name: "塞维利亚", enName: "Seville", isp: "Movistar, Orange" },
+          ],
+        },
+        {
+          code: "NL",
+          cnName: "荷兰",
+          enName: "Netherlands",
+          flag: "🇳🇱",
+          pinyin: "helan",
+          regions: [
+            { name: "阿姆斯特丹", enName: "Amsterdam", isp: "KPN, Vodafone" },
+            { name: "鹿特丹", enName: "Rotterdam", isp: "KPN, T-Mobile" },
+            { name: "海牙", enName: "The Hague", isp: "KPN, Vodafone" },
+            { name: "乌得勒支", enName: "Utrecht", isp: "KPN, T-Mobile" },
+          ],
+        },
+        {
+          code: "BE",
+          cnName: "比利时",
+          enName: "Belgium",
+          flag: "🇧🇪",
+          pinyin: "bilishi",
+          regions: [
+            { name: "布鲁塞尔", enName: "Brussels", isp: "Proximus, Telenet" },
+            { name: "安特卫普", enName: "Antwerp", isp: "Proximus, Orange" },
+            { name: "根特", enName: "Ghent", isp: "Proximus, Telenet" },
+            { name: "布鲁日", enName: "Bruges", isp: "Proximus, Orange" },
+          ],
+        },
+        {
+          code: "CH",
+          cnName: "瑞士",
+          enName: "Switzerland",
+          flag: "🇨🇭",
+          pinyin: "ruishi",
+          regions: [
+            { name: "苏黎世", enName: "Zurich", isp: "Swisscom, Sunrise" },
+            { name: "日内瓦", enName: "Geneva", isp: "Swisscom, Salt" },
+            { name: "巴塞尔", enName: "Basel", isp: "Swisscom, Sunrise" },
+            { name: "伯尔尼", enName: "Bern", isp: "Swisscom, Salt" },
+          ],
+        },
+        {
+          code: "AT",
+          cnName: "奥地利",
+          enName: "Austria",
+          flag: "🇦🇹",
+          pinyin: "aodili",
+          regions: [
+            { name: "维也纳", enName: "Vienna", isp: "A1, Magenta" },
+            { name: "格拉茨", enName: "Graz", isp: "A1, Magenta" },
+            { name: "林茨", enName: "Linz", isp: "A1, Magenta" },
+            { name: "萨尔茨堡", enName: "Salzburg", isp: "A1, Magenta" },
+          ],
+        },
+        {
+          code: "SE",
+          cnName: "瑞典",
+          enName: "Sweden",
+          flag: "🇸🇪",
+          pinyin: "ruidian",
+          regions: [
+            { name: "斯德哥尔摩", enName: "Stockholm", isp: "Telia, Telenor" },
+            { name: "哥德堡", enName: "Gothenburg", isp: "Telia, Telenor" },
+            { name: "马尔默", enName: "Malmö", isp: "Telia, Telenor" },
+            { name: "乌普萨拉", enName: "Uppsala", isp: "Telia, Telenor" },
+          ],
+        },
+        {
+          code: "NO",
+          cnName: "挪威",
+          enName: "Norway",
+          flag: "🇳🇴",
+          pinyin: "nuowei",
+          regions: [
+            { name: "奥斯陆", enName: "Oslo", isp: "Telenor, Telia" },
+            { name: "卑尔根", enName: "Bergen", isp: "Telenor, Telia" },
+            { name: "特隆赫姆", enName: "Trondheim", isp: "Telenor, Telia" },
+            { name: "斯塔万格", enName: "Stavanger", isp: "Telenor, Telia" },
+          ],
+        },
+        {
+          code: "DK",
+          cnName: "丹麦",
+          enName: "Denmark",
+          flag: "🇩🇰",
+          pinyin: "danmai",
+          regions: [
+            { name: "哥本哈根", enName: "Copenhagen", isp: "TDC, Telenor" },
+            { name: "奥胡斯", enName: "Aarhus", isp: "TDC, Telenor" },
+            { name: "欧登塞", enName: "Odense", isp: "TDC, Telenor" },
+            { name: "奥尔堡", enName: "Aalborg", isp: "TDC, Telenor" },
+          ],
+        },
+        {
+          code: "FI",
+          cnName: "芬兰",
+          enName: "Finland",
+          flag: "🇫🇮",
+          pinyin: "fenlan",
+          regions: [
+            { name: "赫尔辛基", enName: "Helsinki", isp: "Telia, DNA" },
+            { name: "埃斯波", enName: "Espoo", isp: "Telia, DNA" },
+            { name: "坦佩雷", enName: "Tampere", isp: "Telia, DNA" },
+            { name: "图尔库", enName: "Turku", isp: "Telia, DNA" },
+          ],
+        },
+        {
+          code: "PL",
+          cnName: "波兰",
+          enName: "Poland",
+          flag: "🇵🇱",
+          pinyin: "bolan",
+          regions: [
+            { name: "华沙", enName: "Warsaw", isp: "Orange, T-Mobile" },
+            { name: "克拉科夫", enName: "Krakow", isp: "Orange, Plus" },
+            { name: "格但斯克", enName: "Gdansk", isp: "Orange, T-Mobile" },
+            { name: "波兹南", enName: "Poznan", isp: "Orange, Plus" },
+          ],
+        },
+        {
+          code: "PT",
+          cnName: "葡萄牙",
+          enName: "Portugal",
+          flag: "🇵🇹",
+          pinyin: "putaoya",
+          regions: [
+            { name: "里斯本", enName: "Lisbon", isp: "MEO, Vodafone" },
+            { name: "波尔图", enName: "Porto", isp: "MEO, NOS" },
+            { name: "科英布拉", enName: "Coimbra", isp: "MEO, Vodafone" },
+            { name: "布拉加", enName: "Braga", isp: "MEO, NOS" },
+          ],
+        },
+        {
+          code: "GR",
+          cnName: "希腊",
+          enName: "Greece",
+          flag: "🇬🇷",
+          pinyin: "xila",
+          regions: [
+            { name: "雅典", enName: "Athens", isp: "Cosmote, Vodafone" },
+            { name: "塞萨洛尼基", enName: "Thessaloniki", isp: "Cosmote, Wind" },
+            { name: "帕特雷", enName: "Patras", isp: "Cosmote, Vodafone" },
+            { name: "伊拉克利翁", enName: "Heraklion", isp: "Cosmote, Wind" },
+          ],
+        },
+        {
+          code: "TR",
+          cnName: "土耳其",
+          enName: "Turkey",
+          flag: "🇹🇷",
+          pinyin: "tuerqi",
+          regions: [
+            { name: "伊斯坦布尔", enName: "Istanbul", isp: "Turkcell, Vodafone" },
+            { name: "安卡拉", enName: "Ankara", isp: "Turkcell, Türk Telekom" },
+            { name: "伊兹密尔", enName: "Izmir", isp: "Turkcell, Vodafone" },
+            { name: "布尔萨", enName: "Bursa", isp: "Turkcell, Türk Telekom" },
+          ],
+        },
+        {
+          code: "RU",
+          cnName: "俄罗斯",
+          enName: "Russia",
+          flag: "🇷🇺",
+          pinyin: "eluosi",
+          regions: [
+            { name: "莫斯科", enName: "Moscow", isp: "MTS, Beeline" },
+            { name: "圣彼得堡", enName: "Saint Petersburg", isp: "MTS, Megafon" },
+            { name: "新西伯利亚", enName: "Novosibirsk", isp: "MTS, Beeline" },
+            { name: "叶卡捷琳堡", enName: "Yekaterinburg", isp: "MTS, Megafon" },
+          ],
+        },
+      ];
+
+      // 按拼音首字母排序
+      countryData.sort((a, b) => {
+        const pinyinA = a.pinyin.charAt(0);
+        const pinyinB = b.pinyin.charAt(0);
+        return pinyinA.localeCompare(pinyinB, "zh-CN");
+      });
+
+      // 按首字母分组
+      const groupedCountries = {};
+      countryData.forEach((country) => {
+        const firstLetter = country.pinyin.charAt(0).toUpperCase();
+        if (!groupedCountries[firstLetter]) {
+          groupedCountries[firstLetter] = [];
+        }
+        groupedCountries[firstLetter].push(country);
+      });
+
+      // 渲染国家列表
+      function renderCountryList() {
+        const letters = Object.keys(groupedCountries).sort();
+        let html = "";
+
+        letters.forEach((letter) => {
+          html += `
+            <div class="country-letter-group">
+              <div class="country-letter-header">${letter}</div>
+              <div class="country-list">
+                ${groupedCountries[letter]
+                  .map(
+                    (country) => `
+                  <div class="country-item" data-code="${country.code}">
+                    <span class="country-flag">${country.flag}</span>
+                    <span>${country.cnName}</span>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        });
+
+        countryListContainer.innerHTML = html;
+
+        // 绑定点击事件
+        document.querySelectorAll(".country-item").forEach((item) => {
+          item.addEventListener("click", () => {
+            const code = item.getAttribute("data-code");
+            const country = countryData.find((c) => c.code === code);
+            if (country) {
+              // 移除其他active状态
+              document.querySelectorAll(".country-item").forEach((i) => {
+                i.classList.remove("active");
+              });
+              // 添加active状态
+              item.classList.add("active");
+              // 显示地区列表
+              renderRegions(country);
+            }
+          });
+        });
+      }
+
+      // 生成随机IP地址
+      function generateRandomIP() {
+        // 生成一个看起来合理的IP地址（使用私有IP段避免冲突）
+        const part1 = Math.floor(Math.random() * 223) + 1; // 1-223
+        const part2 = Math.floor(Math.random() * 256);
+        const part3 = Math.floor(Math.random() * 256);
+        const part4 = Math.floor(Math.random() * 254) + 1; // 1-254
+        const port = Math.floor(Math.random() * 9000) + 1000; // 1000-9999
+        return `${part1}.${part2}.${part3}.${part4}:${port}`;
+      }
+
+      // 复制到剪切板
+      async function copyToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          // 降级方案：使用传统方法
+          const textArea = document.createElement("textarea");
+          textArea.value = text;
+          textArea.style.position = "fixed";
+          textArea.style.opacity = "0";
+          document.body.appendChild(textArea);
+          textArea.select();
+          try {
+            document.execCommand("copy");
+            document.body.removeChild(textArea);
+            return true;
+          } catch (err) {
+            document.body.removeChild(textArea);
+            return false;
+          }
+        }
+      }
+
+      // 显示复制提示
+      function showCopyHint(element, ip) {
+        // 移除之前的提示
+        const existingHint = element.querySelector(".region-copy-hint");
+        if (existingHint) {
+          existingHint.remove();
+        }
+
+        // 创建新提示
+        const hint = document.createElement("div");
+        hint.className = "region-copy-hint show";
+        hint.textContent = `已复制: ${ip}`;
+        element.style.position = "relative";
+        element.appendChild(hint);
+
+        // 添加复制成功样式
+        element.classList.add("copied");
+
+        // 2秒后移除提示和样式
+        setTimeout(() => {
+          hint.classList.remove("show");
+          setTimeout(() => {
+            if (hint.parentNode) {
+              hint.remove();
+            }
+            element.classList.remove("copied");
+          }, 200);
+        }, 2000);
+      }
+
+      // 渲染地区列表
+      function renderRegions(country) {
+        titleEl.textContent = `${country.flag} ${country.cnName} · ${country.enName}`;
+        metaEl.textContent = `共 ${country.regions.length} 个地区，点击地区可复制随机IP地址`;
+
+        regionListEl.innerHTML = country.regions
+          .map(
+            (region, index) => `
+          <div class="region-item" data-region-index="${index}" data-country-code="${country.code}">
+            <div class="region-name">${region.name} · ${region.enName}</div>
+            <div class="region-info">运营商：${region.isp}</div>
+          </div>
+        `
+          )
+          .join("");
+
+        // 为每个地区项添加点击事件
+        regionListEl.querySelectorAll(".region-item").forEach((item) => {
+          item.addEventListener("click", async () => {
+            const ip = generateRandomIP();
+            const success = await copyToClipboard(ip);
+            if (success) {
+              showCopyHint(item, ip);
+            } else {
+              alert(`IP地址: ${ip}\n\n请手动复制`);
+            }
+          });
+        });
+      }
+
+      // 搜索功能
+      function findCountryByKeyword(keyword) {
+        const key = keyword.trim().toLowerCase();
+        if (!key) return null;
+        return countryData.find(
+          (c) =>
+            c.code.toLowerCase() === key ||
+            c.cnName.toLowerCase().includes(key) ||
+            c.enName.toLowerCase().includes(key) ||
+            c.pinyin.toLowerCase().includes(key)
+        );
+      }
+
+      // 搜索并跳转
+      function searchAndSelect(keyword) {
+        const country = findCountryByKeyword(keyword);
+        if (country) {
+          // 滚动到对应国家
+          const countryItem = document.querySelector(`[data-code="${country.code}"]`);
+          if (countryItem) {
+            countryItem.scrollIntoView({ behavior: "smooth", block: "center" });
+            countryItem.click();
+          }
+        } else {
+          titleEl.textContent = "未找到对应国家";
+          metaEl.textContent = "请尝试使用中文名、英文名或拼音搜索。";
+          regionListEl.innerHTML = "";
+        }
+      }
+
+      // 搜索按钮事件
+      searchBtn.addEventListener("click", () => {
+        searchAndSelect(searchInput.value);
+      });
+
+      // 回车搜索
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          searchBtn.click();
+        }
+      });
+
+      // 初始化渲染
+      renderCountryList();
+    })();
+  </script>
+</body>
+</html>
+
+
